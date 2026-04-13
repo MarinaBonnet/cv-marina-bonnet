@@ -17,9 +17,9 @@
     <aside class="cv-left">
       <header class="cv-header">
         <div class="profil">
-          <img class="photo_profil" src="assets/image/image manga.jfif" alt="Photo de profil" />
+          <img class="logo_profil" src="assets/image/logoClaire.png" alt="logo de profil code&craft" />
           <h1>Marina Bonnet</h1>
-          <h2>Développeuse Web Full Stack</h2>
+          <h2>Développeuse Web Full Stack <br> Création de sites modernes & performants</h2>
         </div>
 
         <section class="contact">
@@ -68,6 +68,7 @@
             <p>Structure logique, balises adaptées, hiérarchie claire.</p>
             <img src="/assets/image/code/html.png"
               alt="Extrait de code HTML montrant l'utilisation de balises sémantiques" class="code-img">
+          </div>
         </details>
 
         <details>
@@ -143,18 +144,40 @@
       <section class="presentation">
         <h3>Présentation</h3>
         <p>
-          Passionnée par l'informatique et ses mécanismes, j’ai choisi de devenir développeuse web. Actuellement en
-          formation DWWM et en bachelor C#/.NET chez Studi, je consolide mes bases en développement tout en
-          élargissant
-          mes compétences vers le backend et les technologies Microsoft. Toujours en quête de nouveaux défis, je
-          continue
-          de me former en autodidacte pour approfondir mes connaissances et explorer tout ce qui touche à la
-          programmation.
+          Développeuse web full stack, je conçois des sites modernes, rapides et adaptés à tous les supports.
         </p>
+        <p>
+          En formation Développeur Web & Web Mobile et en bachelor C#/.NET, je développe mes compétences en frontend et
+          backend à travers des projets concrets.
+        </p>
+        <p>
+          Je suis disponible pour des missions freelance ainsi que pour des opportunités professionnelles.
+        </p>
+      </section>
+
+      <section class="services">
+        <h3>Services proposés</h3>
+        <ul>
+          <li>Création de site web vitrine moderne</li>
+          <li>Refonte de site existant</li>
+          <li>Optimisation mobile (responsive design)</li>
+          <li>Amélioration du design et des performances</li>
+        </ul>
       </section>
 
       <section class="experience">
         <h3>Expériences & Réalisations</h3>
+        <div class="experience-item">
+          <h4>Fondatrice – Code&Craft</h4>
+          <p>2026 – Freelance</p>
+          <p>
+            Création de sites web modernes pour petites entreprises et indépendants. <br />
+            Développement frontend et backend (HTML, CSS, JavaScript, PHP/MySQL).
+          </p>
+          <p>
+            Accompagnement de clients dans la création et l’amélioration de leur présence en ligne.
+          </p>
+        </div>
 
         <div class="experience-item">
           <h4>Projet Esportify – Full Stack</h4>
@@ -175,26 +198,37 @@
         </div>
 
         <p class="github-link">
-          🔗 Voir mes projets : <strong>github.com/MarinaBonnet</strong>
+          🔗 Voir mes projets :
+          <a href="https://github.com/MarinaBonnet" target="_blank" rel="noopener noreferrer">
+            github.com/MarinaBonnet
+          </a>
         </p>
-      </section>
 
-      <section class="formation">
-        <h3>Formation</h3>
-        <div class="formation-item">
-          <h4>Développeur Web & Web Mobile</h4>
-          <p>En cours — 2024/2026 — Studi</p>
-        </div>
-        <div class="formation-item">
-          <h4>Développeur d'application C# .NET</h4>
-          <p>En cours — 2024/2026 — Studi</p>
-        </div>
-        <div class="formation-item">
-          <h4>CAP Cuisine</h4>
-          <p>Diplôme obtenu — 2004</p>
-          <p class="note">Première carrière avant ma reconversion dans le développement web.</p>
-        </div>
-      </section>
+        <section class="formation">
+          <h3>Formation</h3>
+          <div class="formation-item">
+            <h4>Développeur Web & Web Mobile (DWWM)</h4>
+            <p>Formation terminée — Certification en attente — 2024/2025 — Studi</p>
+          </div>
+          <div class="formation-item">
+            <h4>Développeur d'application C# .NET</h4>
+            <p>En cours — 2025/2026 — Studi</p>
+          </div>
+          <div class="formation-item">
+            <h4>CAP Cuisine</h4>
+            <p>Diplôme obtenu — 2004</p>
+            <p class="note">Première carrière avant ma reconversion dans le développement web.</p>
+          </div>
+        </section>
+        <section class="cta">
+          <h3>Disponibilité</h3>
+          <p>
+            📩 Disponible pour missions freelance ou opportunités professionnelles.
+          </p>
+          <p>
+            N'hésitez pas à me contacter pour discuter de votre projet.
+          </p>
+        </section>
 
     </main>
 
@@ -202,6 +236,9 @@
       <p>© 2026 – Marina Bonnet</p>
     </footer>
   </div>
+  <button class="print-btn no-print" onclick="window.print()">
+    📄 Télécharger en PDF
+  </button>
   <script>
     const body = document.body;
     document.querySelector(".theme-toggle").onclick = () => {
@@ -210,9 +247,7 @@
   </script>
 
 </body>
-<button class="print-btn no-print" onclick="window.print()">
-  📄 Télécharger en PDF
-</button>
+
 
 
 </html>

@@ -1,24 +1,24 @@
-/*
-Noir profond : #0f0f0f
-
-Anthracite : #1a1a1a
-
-Doré mat : #d4af37
-
-Doré clair : #f2d98d
-
-Blanc cassé : #f7f7f7
-*/
-
-/*reset*/
+/* =========================
+   RESET
+========================= */
 * {
   margin: 0;
   padding: 0;
-  list-style: none;
   box-sizing: border-box;
 }
 
-/* Base globale*/
+ul,
+ol {
+  padding-left: 0;
+}
+
+li {
+  list-style: none;
+}
+
+/* =========================
+   BASE GLOBALE
+========================= */
 body {
   font-family: "Montserrat", sans-serif;
   background: #0f0f0f;
@@ -40,88 +40,48 @@ h3 {
   margin-bottom: 12px;
 }
 
-/* ============================
-   VERSION IMPRIMABLE (PDF)
-   ============================ */
+a {
+  text-decoration: none;
+}
 
+/* =========================
+   BOUTONS
+========================= */
+.theme-toggle,
 .print-btn {
   position: fixed;
-  bottom: 20px;
   right: 20px;
   background: #d4af37;
   color: #0f0f0f;
   border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: 0.2s ease;
+  z-index: 1000;
+}
+
+.theme-toggle {
+  top: 20px;
+  padding: 8px 12px;
+  border-radius: 50px;
+}
+
+.print-btn {
+  bottom: 20px;
   padding: 12px 20px;
   border-radius: 8px;
   font-size: 1rem;
-  cursor: pointer;
-  font-weight: 600;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
-  transition: 0.2s;
 }
 
+.theme-toggle:hover,
 .print-btn:hover {
   background: #f2d98d;
 }
 
-@media print {
-  .print-btn {
-    display: none !important;
-  }
-  body {
-    background: white !important;
-    padding: 0;
-    margin: 0;
-  }
-
-  .cv-header,
-  .cv-main,
-  .cv-footer {
-    box-shadow: none !important;
-    background: white !important;
-    margin: 0;
-    padding: 20px;
-    width: 100%;
-  }
-
-  .photo_profil {
-    width: 100px;
-    height: 100px;
-    border: none;
-  }
-
-  /* Supprime les couleurs trop flashy */
-  .bar span {
-    background: #444 !important;
-  }
-
-  /* Supprime les éléments inutiles à l'impression */
-  nav,
-  .no-print {
-    display: none !important;
-  }
-
-  /* Force les sauts de page propres */
-  .page-break {
-    page-break-before: always;
-  }
-  .competences-detaillees details .detail-content {
-    display: none !important;
-  }
-  .competences-detaillees details {
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
-  .competences-detaillees summary {
-    font-weight: bold;
-    font-size: 1rem;
-  }
-  .code-img {
-    display: none !important;
-  }
-}
-
+/* =========================
+   LAYOUT
+========================= */
 .cv-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -143,10 +103,6 @@ h3 {
   padding: 20px;
 }
 
-.photo_profil {
-  border-radius: 50%;
-}
-
 section {
   margin-bottom: 35px;
 }
@@ -160,10 +116,30 @@ section {
   border-bottom: none;
 }
 
+/* =========================
+   PROFIL
+========================= */
+.profil {
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.logo_profil {
+  width: 140px;
+  height: 140px;
+  max-width: 140px;
+  display: block;
+  margin: 0 auto 15px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* =========================
+   CONTACT
+========================= */
 .contact ul {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 .contact li {
@@ -174,7 +150,6 @@ section {
 
 .contact a {
   color: #d4af37;
-  text-decoration: none;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
@@ -184,7 +159,9 @@ section {
   text-decoration: underline;
 }
 
-/* BARRES DE COMPETENCES */
+/* =========================
+   COMPÉTENCES
+========================= */
 .bar {
   width: 100%;
   height: 10px;
@@ -199,29 +176,34 @@ section {
   height: 100%;
   border-radius: 10px;
 }
+
 .html {
   width: 90%;
   background: #b497bd;
 }
+
 .css {
   width: 85%;
   background: #a678b5;
 }
+
 .js {
   width: 60%;
   background: #e8b4c8;
 }
+
 .php {
   width: 50%;
   background: #8d6a9f;
 }
 
-/* COMPÉTENCES DÉTAILLÉES */
-
+/* =========================
+   COMPÉTENCES DÉTAILLÉES
+========================= */
 .competences-detaillees details {
   color: #2a2a2a;
   margin-bottom: 15px;
-  background: #fff;
+  background: #ffffff;
   border-radius: 8px;
   padding: 12px 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -255,37 +237,9 @@ section {
   border: 1px solid #2a2a2a;
 }
 
-.experience-item {
-  margin-bottom: 12px;
-}
-
-.github-link {
-  margin-top: 10px;
-  font-size: 0.95rem;
-}
-
-.github-link strong {
-  color: #f2d98d;
-  font-weight: 600;
-}
-
-.github-link strong:hover {
-  color: #d4af37;
-  text-decoration: underline;
-}
-
-.formation-item {
-  margin-bottom: 12px;
-}
-
-.formation-item h4 {
-  margin-bottom: 2px;
-}
-
-.note {
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
+/* =========================
+   BLOCS EXPÉRIENCE / FORMATION
+========================= */
 .experience-item,
 .formation-item {
   background: #1a1a1a;
@@ -296,7 +250,42 @@ section {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* Thème sombre  */
+.experience-item h4,
+.formation-item h4 {
+  margin-bottom: 4px;
+}
+
+.experience-item p,
+.formation-item p {
+  margin-bottom: 4px;
+}
+
+.note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* =========================
+   GITHUB
+========================= */
+.github-link {
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.github-link a {
+  color: #f2d98d;
+  font-weight: 600;
+}
+
+.github-link a:hover {
+  color: #d4af37;
+  text-decoration: underline;
+}
+
+/* =========================
+   THÈME SOMBRE
+========================= */
 body[data-theme="dark"] {
   background: #0f0f0f;
   color: #f7f7f7;
@@ -308,57 +297,279 @@ body[data-theme="dark"] h3 {
   color: #d4af37;
 }
 
-body[data-theme="dark"] .cv-left {
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-}
-
+body[data-theme="dark"] .cv-left,
 body[data-theme="dark"] .experience-item,
 body[data-theme="dark"] .formation-item {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
 }
 
-/* Theme clair*/
+/* =========================
+   THÈME CLAIR
+========================= */
 body[data-theme="light"] {
   background: #f7f7f7;
-  color: #222;
+  color: #222222;
 }
 
 body[data-theme="light"] h1,
 body[data-theme="light"] h2,
 body[data-theme="light"] h3 {
-  color: #b58b00; /* doré plus doux */
+  color: #b58b00;
 }
 
-body[data-theme="light"] .cv-left {
-  background: #ffffff;
-  border: 1px solid #e5e5e5;
-}
-
+body[data-theme="light"] .cv-left,
 body[data-theme="light"] .experience-item,
 body[data-theme="light"] .formation-item {
   background: #ffffff;
   border: 1px solid #e5e5e5;
 }
 
+body[data-theme="light"] .contact li {
+  color: #222222;
+}
+
+body[data-theme="light"] .contact a,
+body[data-theme="light"] .github-link a,
 body[data-theme="light"] a {
   color: #b58b00;
 }
-.theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: #d4af37;
-  color: #0f0f0f;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 50px;
-  cursor: pointer;
-  font-weight: 600;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+
+body[data-theme="light"] .contact a:hover,
+body[data-theme="light"] .github-link a:hover {
+  color: #8f6f00;
 }
 
-.theme-toggle:hover {
-  background: #f2d98d;
+/* =========================
+   RESPONSIVE
+========================= */
+@media screen and (max-width: 900px) {
+  .cv-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-left,
+  .cv-right {
+    padding: 18px;
+  }
+
+  .theme-toggle,
+  .print-btn {
+    right: 12px;
+  }
+
+  .theme-toggle {
+    top: 12px;
+  }
+
+  .print-btn {
+    bottom: 12px;
+  }
+}
+
+/* =========================
+   VERSION IMPRIMABLE PDF
+========================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    font-family: "Montserrat", sans-serif;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0;
+    padding: 0;
+    line-height: 1.35;
+    font-size: 11pt;
+  }
+
+  .theme-toggle,
+  .print-btn,
+  .no-print,
+  nav,
+  .code-img {
+    display: none !important;
+  }
+
+  .cv-layout {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 14px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cv-left,
+  .cv-right,
+  .cv-header,
+  .cv-main,
+  .cv-footer,
+  .experience-item,
+  .formation-item,
+  .competences-detaillees details {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .cv-left,
+  .cv-right {
+    padding: 0;
+  }
+
+  .cv-left {
+    padding-right: 10px;
+  }
+
+  .cv-right {
+    padding-left: 10px;
+  }
+
+  .profil {
+    text-align: center;
+    padding-bottom: 15px;
+  }
+
+  .logo_profil {
+    width: 80px !important;
+    height: auto !important;
+    max-width: 80px !important;
+    display: block;
+    margin: 0 auto 10px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  a,
+  summary {
+    color: #000000 !important;
+  }
+
+  h1 {
+    font-size: 18pt;
+    margin-bottom: 4px;
+    letter-spacing: 0;
+  }
+
+  h2 {
+    font-size: 10.5pt;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 11pt;
+    border-bottom: 1px solid #999999 !important;
+    padding-bottom: 3px;
+    margin-bottom: 8px;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    margin-bottom: 2px;
+  }
+
+  section {
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+
+  .cv-right section {
+    border-bottom: none !important;
+    padding-bottom: 0;
+  }
+
+  .contact li,
+  .services li,
+  .github-link,
+  .note {
+    font-size: 9.8pt;
+    margin-bottom: 6px;
+  }
+
+  .contact a,
+  .github-link a {
+    text-decoration: none;
+    color: #000000 !important;
+    word-break: break-word;
+  }
+
+  .bar {
+    width: 100%;
+    height: 6px;
+    background: #d9d9d9 !important;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .bar span {
+    background: #666666 !important;
+    height: 100%;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .competences-detaillees details {
+    margin-bottom: 6px;
+    padding: 0;
+  }
+
+  .competences-detaillees summary {
+    font-size: 9.8pt;
+    font-weight: 600;
+    cursor: default;
+    list-style: none;
+  }
+
+  .competences-detaillees .detail-content {
+    display: none !important;
+  }
+
+  .experience-item,
+  .formation-item {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+
+  .experience-item p,
+  .formation-item p,
+  .presentation p,
+  .cta p {
+    font-size: 9.8pt;
+    margin-bottom: 4px;
+  }
+
+  .services ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .services li {
+    list-style: disc;
+    margin-bottom: 4px;
+  }
+
+  .note {
+    opacity: 1;
+    font-style: italic;
+  }
+
+  .cv-footer {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 8.5pt;
+  }
 }
