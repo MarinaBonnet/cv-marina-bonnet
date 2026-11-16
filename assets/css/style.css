@@ -442,7 +442,7 @@ body[data-theme="light"] .github-link a:hover {
 
   .cv-layout {
     display: grid;
-    grid-template-columns: 28% 72%;
+    grid-template-columns: 30% minmax(0, 1fr);
     gap: 12px;
     max-width: 100%;
     margin: 0;
@@ -500,12 +500,22 @@ body[data-theme="light"] .github-link a:hover {
     padding-bottom: 4px;
     margin-top: 8px;
     margin-bottom: 10px;
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   h4 {
     font-size: 9.5pt;
     line-height: 1.25;
     margin-bottom: 2px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
   }
 
   section {
@@ -540,7 +550,7 @@ body[data-theme="light"] .github-link a:hover {
   .github-link a {
     color: #000000 !important;
     text-decoration: none;
-    word-break: word-break;
+    overflow-wrap: anywhere;
   }
 
   .experience-item,
@@ -587,11 +597,6 @@ body[data-theme="light"] .github-link a:hover {
   .skill-group {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .experience-item:last-of-type {
-    break-before: page;
-    page-break-before: always;
   }
 
   .github-link,
