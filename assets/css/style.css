@@ -49,8 +49,6 @@ a {
 ========================= */
 .theme-toggle,
 .print-btn {
-  position: fixed;
-  right: 20px;
   background: #d4af37;
   color: #0f0f0f;
   border: none;
@@ -62,13 +60,14 @@ a {
 }
 
 .theme-toggle {
+  position: fixed;
   top: 20px;
+  right: 20px;
   padding: 8px 12px;
   border-radius: 50px;
 }
 
 .print-btn {
-  bottom: 20px;
   padding: 12px 20px;
   border-radius: 8px;
   font-size: 1rem;
@@ -79,8 +78,31 @@ a {
   background: #f2d98d;
 }
 
-.cta p:last-child {
-  margin-top: 8px;
+.print-options {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+  padding: 12px;
+  background: #1a1a1a;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+}
+
+.print-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.print-options input {
+  accent-color: #d4af37;
+  cursor: pointer;
 }
 
 /* =========================
@@ -88,16 +110,26 @@ a {
 ========================= */
 .cv-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-areas:
+    "header main"
+    "formation main"
+    "footer footer";
+  grid-template-rows: auto 1fr auto;
   gap: 20px;
   max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.cv-left {
+.cv-header {
+  grid-area: header;
+}
+
+.cv-header,
+.formation {
   background: #1a1a1a;
-  padding: 20px;
+  padding: 10px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   border: 1px solid #2a2a2a;
@@ -105,10 +137,13 @@ a {
 
 .cv-right {
   padding: 20px;
+  grid-area: main;
 }
 
-section {
-  margin-bottom: 35px;
+.formation {
+  grid-area: formation;
+  margin-bottom: 0;
+  align-self: start;
 }
 
 .cv-right section {
@@ -118,6 +153,11 @@ section {
 
 .cv-right section:last-child {
   border-bottom: none;
+}
+
+.cv-footer {
+  grid-area: footer;
+  text-align: center;
 }
 
 /* =========================
@@ -172,93 +212,77 @@ section {
   margin-bottom: 30px;
 }
 
-.skill-group {
-  margin-bottom: 16px;
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
-.skill-group h4 {
-  color: #d4af37;
-  font-size: 0.95rem;
+.skills-grid span {
+  text-align: center;
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+.competences h4 {
+  margin-bottom: 8px;
+  color: #f2d98d;
+}
+
+.skills-secondary {
+  margin: 16px 0;
+}
+
+.skills-secondary p {
+  line-height: 1.5;
+  font-size: 0.9rem;
   margin-bottom: 4px;
 }
 
-.skill-group p {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: #e4e4e4;
-}
-
-.skill-group small {
-  font-size: 0.75rem;
-  opacity: 0.75;
-}
-body[data-theme="dark"] .experience-item p,
-body[data-theme="dark"] .formation-item p {
-  color: #e4e4e4;
-}
-
-/* =========================
-   COMPÉTENCES DÉTAILLÉES
-========================= */
-.competences-detaillees details {
-  color: #2a2a2a;
-  margin-bottom: 15px;
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 10px 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.competences-detaillees details:hover {
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-}
-
-.competences-detaillees summary {
+.skills-secondary strong {
+  color: #f2d98d;
   font-weight: 600;
-  font-size: 0.92rem;
-  line-height: 1.35;
-  cursor: pointer;
 }
 
-.detail-content {
-  margin-top: 12px;
-  padding-left: 10px;
-}
-
-.code-img {
-  width: 100%;
-  max-width: 450px;
-  object-fit: cover;
-  display: block;
-  margin: 10px auto;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  border: 1px solid #2a2a2a;
+.skills-learning {
+  border-top: 1px solid #d4af37;
+  margin-top: 16px;
+  padding-top: 12px;
 }
 
 /* =========================
    BLOCS EXPÉRIENCE / FORMATION
 ========================= */
-.experience-item,
 .formation-item {
-  background: #1a1a1a;
-  padding: 18px 20px;
-  border-radius: 10px;
-  border: 1px solid #2a2a2a;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border-left: 1px solid #d4af37;
+  margin-bottom: 10px;
+  padding-left: 12px;
 }
 
-.experience-item h4,
 .formation-item h4 {
+  margin-bottom: 4px;
+  color: #f2d98d;
+  font-size: 0.95rem;
+}
+
+.formation-item p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.experience-item {
+  padding: 18px 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.experience-item h4 {
   margin-bottom: 4px;
   color: #f2d98d;
 }
 
-.experience-item p,
-.formation-item p {
+.experience-item p {
   margin-bottom: 4px;
 }
 
@@ -285,38 +309,6 @@ body[data-theme="dark"] .formation-item p {
   margin-bottom: 10px !important;
 }
 
-body[data-theme="light"] .experience-item h4,
-body[data-theme="light"] .formation-item h4 {
-  color: #8f6f00;
-}
-
-body[data-theme="light"] .experience-date {
-  color: #8f6f00;
-}
-
-.note {
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
-/* =========================
-   GITHUB
-========================= */
-.github-link {
-  margin-top: 10px;
-  font-size: 0.95rem;
-}
-
-.github-link a {
-  color: #f2d98d;
-  font-weight: 600;
-}
-
-.github-link a:hover {
-  color: #d4af37;
-  text-decoration: underline;
-}
-
 /* =========================
    THÈME SOMBRE
 ========================= */
@@ -331,9 +323,9 @@ body[data-theme="dark"] h3 {
   color: #d4af37;
 }
 
-body[data-theme="dark"] .cv-left,
-body[data-theme="dark"] .experience-item,
-body[data-theme="dark"] .formation-item {
+body[data-theme="dark"] .cv-header,
+body[data-theme="dark"] .formation,
+body[data-theme="dark"] .experience-item {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
 }
@@ -351,17 +343,26 @@ body[data-theme="light"] h2,
 body[data-theme="light"] h3 {
   color: #b58b00;
 }
-body[data-theme="light"] .skill-group h4 {
-  color: #b58b00;
+
+body[data-theme="light"] .competences h4,
+body[data-theme="light"] .skills-secondary strong,
+body[data-theme="light"] .experience-item h4,
+body[data-theme="light"] .formation-item h4,
+body[data-theme="light"] .experience-date {
+  color: #8f6f00;
 }
 
-body[data-theme="light"] .skill-group p {
+body[data-theme="light"] .skills-grid span {
+  border-color: #8f6f00;
+}
+
+body[data-theme="light"] .skills-secondary p {
   color: #333333;
 }
 
-body[data-theme="light"] .cv-left,
-body[data-theme="light"] .experience-item,
-body[data-theme="light"] .formation-item {
+body[data-theme="light"] .cv-header,
+body[data-theme="light"] .formation,
+body[data-theme="light"] .experience-item {
   background: #ffffff;
   border: 1px solid #e5e5e5;
 }
@@ -374,15 +375,17 @@ body[data-theme="light"] .contact li {
   color: #222222;
 }
 
-body[data-theme="light"] .contact a,
-body[data-theme="light"] .github-link a,
 body[data-theme="light"] a {
-  color: #b58b00;
+  color: #8f6f00;
 }
 
-body[data-theme="light"] .contact a:hover,
-body[data-theme="light"] .github-link a:hover {
-  color: #8f6f00;
+body[data-theme="light"] a:hover {
+  color: #6b5300;
+}
+
+body[data-theme="light"] .print-options {
+  background: #ffffff;
+  border-color: #8f6f00;
 }
 
 /* =========================
@@ -391,11 +394,22 @@ body[data-theme="light"] .github-link a:hover {
 @media screen and (max-width: 900px) {
   .cv-layout {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "formation"
+      "footer";
+    grid-template-rows: auto;
   }
 
-  .cv-left,
-  .cv-right {
+  .cv-header,
+  .cv-right,
+  .formation {
     padding: 18px;
+  }
+
+  .cv-right {
+    padding: 0;
   }
 
   .theme-toggle,
@@ -412,6 +426,12 @@ body[data-theme="light"] .github-link a:hover {
   }
 }
 
+@media screen and (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* =========================
    VERSION IMPRIMABLE PDF
 ========================= */
@@ -425,91 +445,89 @@ body[data-theme="light"] .github-link a:hover {
     font-family: "Montserrat", sans-serif;
     background: #ffffff !important;
     color: #000000 !important;
+    font-size: 9pt;
+    line-height: 1.3;
     margin: 0;
     padding: 0;
-    line-height: 1.3;
-    font-size: 9pt;
   }
 
+  /* Éléments masqués */
   .theme-toggle,
   .print-btn,
   .no-print,
-  .competences-detaillees,
-  .code-img,
-  .cv-footer {
+  .cv-footer,
+  .logo_profil {
     display: none !important;
   }
 
+  /* Layout linéaire */
   .cv-layout {
-    display: grid;
-    grid-template-columns: 30% minmax(0, 1fr);
-    gap: 12px;
+    display: block;
+    width: 100%;
     max-width: 100%;
     margin: 0;
     padding: 0;
   }
 
-  .cv-left,
+  .cv-header,
   .cv-right,
+  .formation,
   .experience-item,
   .formation-item {
     background: #ffffff !important;
     color: #000000 !important;
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0;
+    padding: 0;
   }
 
-  .cv-left {
-    padding: 0 8px 0 0;
+  section,
+  .competences,
+  .formation {
+    margin-bottom: 14px;
   }
 
-  .cv-right {
-    padding: 0 0 0 8px;
+  .cv-right section {
+    border: none !important;
+    padding-bottom: 0;
   }
 
-  .logo_profil {
-    width: 70px !important;
-    height: auto !important;
-    margin: 0 auto 8px;
-  }
-
+  /* Typographie */
   h1,
   h2,
   h3,
   h4,
   p,
   li,
-  a {
+  a,
+  strong {
     color: #000000 !important;
   }
 
   h1 {
     font-size: 17pt;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   h2 {
-    font-size: 9pt;
-    line-height: 1.2;
-    margin-bottom: 8px;
+    font-size: 10pt;
+    margin-bottom: 3px;
   }
 
   h3 {
     font-size: 11pt;
     border-bottom: 1px solid #999 !important;
     padding-bottom: 4px;
-    margin-top: 8px;
-    margin-bottom: 10px;
+    margin: 6px 0 8px;
     break-after: avoid;
-    page-break-after: avoid;
   }
 
   h4 {
     font-size: 9.5pt;
-    line-height: 1.25;
+    line-height: 1.2;
     margin-bottom: 2px;
     break-after: avoid;
-    page-break-after: avoid;
   }
 
   p,
@@ -518,93 +536,117 @@ body[data-theme="light"] .github-link a:hover {
     widows: 2;
   }
 
-  section {
-    margin-bottom: 16px;
+  /* Profil */
+  .profil {
+    text-align: left;
+    padding-bottom: 3px;
   }
 
-  .cv-right section {
-    border-bottom: none !important;
-    padding-bottom: 0;
-  }
-
-  .skill-group {
-    margin-bottom: 11px;
-  }
-
-  .skill-group h4 {
+  .tech-stack,
+  .localisation {
     font-size: 9pt;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
-  .skill-group p,
+  /* Contact */
+  .contact {
+    margin-bottom: 6px;
+  }
+
+  .contact h3 {
+    display: none;
+  }
+
+  .contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
   .contact li {
     font-size: 8.5pt;
-    line-height: 1.3;
+    margin-bottom: 14px;
+    line-height: 1.2;
   }
 
-  .contact li {
-    margin-bottom: 4px;
-  }
-
-  .contact a,
-  .github-link a {
-    color: #000000 !important;
+  .contact a {
     text-decoration: none;
     overflow-wrap: anywhere;
   }
 
+  /* Compétences */
+  .competences h4 {
+    margin-bottom: 2px;
+  }
+
+  .skills-grid {
+    display: block;
+  }
+
+  .skills-grid span {
+    border: none !important;
+    padding: 0;
+  }
+
+  .skills-grid span:not(:last-child)::after {
+    content: " · ";
+  }
+
+  .skills-secondary {
+    margin: 3px 0;
+  }
+
+  .skills-secondary p {
+    font-size: 9pt;
+    line-height: 1.25;
+    margin-bottom: 1px;
+  }
+
+  .skills-learning {
+    border: none;
+    margin-top: 3px;
+    padding-top: 0;
+  }
+
+  /* Expériences et formations */
   .experience-item,
   .formation-item {
-    padding: 0;
-    margin-bottom: 13px;
+    margin-bottom: 10px;
     break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .experience-item p,
-  .formation-item p,
-  .presentation p,
-  .cta p {
-    font-size: 9pt;
-    line-height: 1.4;
-    margin-bottom: 5px;
-  }
-
-  .experience-date {
-    font-size: 8.5pt !important;
-    margin-bottom: 6px !important;
-  }
-
-  .experience-item ul {
-    margin: 4px 0 0;
-    padding-left: 14px;
   }
 
   .experience-item h4,
   .formation-item h4 {
-    margin-bottom: 4px;
+    font-size: 9.5pt;
+    margin-bottom: 2px;
+  }
+
+  .experience-item p,
+  .formation-item p,
+  .presentation p {
+    font-size: 9pt;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .experience-date {
+    font-size: 8.5pt !important;
+    margin-bottom: 2px !important;
+  }
+
+  .experience-item ul {
+    margin: 2px 0 0;
+    padding-left: 12px;
   }
 
   .experience-item li {
     list-style: disc;
-    font-size: 8.5pt;
-    line-height: 1.4;
-    margin-bottom: 3px;
+    font-size: 9pt;
+    line-height: 1.25;
+    margin-bottom: 1px;
   }
 
-  .experience-item,
-  .formation-item,
-  .skill-group {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .github-link,
-  .note {
-    font-size: 8.5pt;
-  }
-
-  .note {
-    font-style: italic;
+  .experience-item li::marker {
+    color: #000000 !important;
   }
 }
